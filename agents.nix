@@ -12,6 +12,14 @@ let
     value = { source = link "agents/skills/${name}"; force = true; };
   }) skillNames);
 
+  # Every file in agents/roles is one subagent role, shared by Claude Code and pi.
+  roleNames = builtins.attrNames
+    (lib.filterAttrs (name: type: type == "regular" && lib.hasSuffix ".md" name) (builtins.readDir ./agents/roles));
+  roleLinks = root: lib.listToAttrs (map (name: {
+    name = "${root}/${name}";
+    value = { source = link "agents/roles/${name}"; force = true; };
+  }) roleNames);
+
   piExtensions = [ "quiet-tools.ts" "schedule-wakeup.ts" "calm" ];
   piExtensionLinks = lib.listToAttrs (map (name: {
     name = ".pi/agent/extensions/${name}";
@@ -26,6 +34,8 @@ in
   home.file = skillLinks ".agents/skills"
     // skillLinks ".pi/agent/skills"
     // skillLinks ".claude/skills"
+    // roleLinks ".claude/agents"
+    // roleLinks ".pi/agent/agents"
     // piExtensionLinks
     // {
       "AGENTS.md" = { source = generatedAgents; force = true; };

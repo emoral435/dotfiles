@@ -29,4 +29,4 @@ Load before the first push of any branch.
 - Size: hand-written changes over about 400 lines need a stack, or a reason in the PR body.
 - Reuse: name any new code that duplicates something already in the repo.
 - Model: run the reviewer on a different model from the builder when one is available.
-- Spec: check that the PR's 5-line spec (intent, changes, acceptance tests, out of scope) matches the diff, and that the acceptance tests exist and failed before the change.
+- Spec: check that the spec file (its path is in the PR `Summary`) matches the diff, and that the acceptance tests exist and failed before the change.

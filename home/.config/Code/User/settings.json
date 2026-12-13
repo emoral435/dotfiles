@@ -28,5 +28,6 @@
     "go.lintFlags": [
         "[\"-c\", \"${workspaceFolder}/.golangci.yml\", \"--issues-exit-code=0\"]"
     ],
-    "terminal.integrated.initialHint": false
+    "terminal.integrated.initialHint": false,
+    "editor.copyWithSyntaxHighlighting": false
 }

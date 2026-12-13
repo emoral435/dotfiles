@@ -18,7 +18,8 @@ Always-true rules. Procedures live in skills: load the named skill when its mome
 
 - Weigh quality, simplicity, robustness, and long-term maintainability above development cost. Reuse existing code before you write new code.
 - Bug fixes: reproduce the bug end to end first, as close to the user's experience as possible.
-- Spec first, written by the agent: before code for a change over about 100 lines, write 5 lines (intent, what changes, acceptance tests, out of scope) as the draft PR `Summary`, then write the failing tests, then the code. Eddie's ask is the input; he never writes the spec.
+- Spec first, written by the agent, as a file: every PR starts with `~/plan/<YYYY-MM>/<DD-slug>/spec.md` (intent, what changes, acceptance tests, out of scope, open questions), then the failing tests, then the code. The spec folders are Eddie's backlog and north stars. Eddie's ask is the input; he never writes the spec.
+- Roles for code work (`~/.claude/agents`, `~/.pi/agent/agents`): `spec-writer` (Opus) writes the spec and failing tests, `builder` (Sonnet) implements to the spec, `reviewer` (Opus, read-only) replies SHIP or findings.
 - Give each task its goal, constraints, one example file to copy, and what done looks like.
 - Hold a high bar: fix lint failures, test failures, and flaky tests you notice in code we own or a path that blocks us. Another team's problem that does not block us: report the cause and a fix to Eddie; build nothing unless he asks.
 - Before the first coding, design, debugging, or review task in a session, read and apply the `ponytail` skill (full mode); honor `stop ponytail` or an intensity change. If a skill is missing, say so.
@@ -30,17 +31,18 @@ Always-true rules. Procedures live in skills: load the named skill when its mome
 - No clever one-liners: name the value.
 - A condition with more than 2 parts gets a named variable or function and a one-line comment that says why.
 - Long commands: one flag per line. Prefer the language the repo already tests.
+- Tests: every test you add or change follows Arrange, Act, Assert, with a `# Arrange`, `# Act` and `# Assert` comment on each stage (`# Act and assert` when the act is the assertion, such as an expected raise).
 - Comments: 2 lines max, the purpose of the code. No status, timelines, or "might change" notes in code or repo files; put decisions and history in the PR body or commit message.
 - Never edit CHANGELOG.md or auto-generated files by hand.
 
 ## Commits and PRs
 
 - No agent co-author lines. PR titles follow Conventional Commits (`feat(scope): summary`) and describe the actual change.
-- PR body: a `Summary` on top of the repo template, under 200 words: `Intent:` (one sentence), then `What Actually Changed:`. Optional: one SVG for a tricky flow, never Mermaid (`writing-for-humans`, Figures). Keep required template sections (Risk, Rollback, AI Assistance), terse.
+- PR body: a `Summary` on top of the repo template, under 200 words: the spec's 5 lines and its path, then `What Actually Changed:`. Optional: one SVG for a tricky flow, never Mermaid (`writing-for-humans`, Figures). Keep required template sections (Risk, Rollback, AI Assistance), terse.
 - Size: aim for under about 400 hand-written changed lines per PR. Over that, split into a stack where each PR stands alone with its own test (gh-stack inside one repo), or give the reason in the body.
 - Related PRs share one work ID: the tracker key (`ABC-123`), else a local `W-<MMDD>-<slug>` line (letters, digits and dashes only) appended to `~/plan/work.md` before the first PR that uses it (optional `owner=` and `stack=` cells). Start the body with `Part of <ID>`; add `Stack: 1/3 repo#n (first) -> ...` when order matters. Never link PRs with labels. Published branches keep their names.
 - Open PRs ready for review, never as drafts.
-- Plans live only in `~/plan/`, never in repo changes or PR bodies.
+- Plans and specs live only in `~/plan/`, never in repo changes.
 - Ignore `RELEASING.md`: Eddie decides release timing.
 
 ## Working with Eddie and others
