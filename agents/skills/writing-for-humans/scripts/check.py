@@ -1,10 +1,9 @@
 # The writing-for-humans script checks for one Markdown doc. Exit 1 on any failure.
 # Usage: python3 check.py <doc.md>   (budget 750 words; "Budget: N" in the header lines overrides it)
-# Fixtures: fixtures/*-pass.md must exit 0, every other fixture must exit 1.
 import os, re, sys, urllib.parse
 import xml.etree.ElementTree as ET
 
-SWAPS_FILE = os.path.expanduser("~/.agents/skills/simple-english/references/word-swaps.md")
+SWAPS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "simple-english", "references", "word-swaps.md")
 WEAK_MODALS = ["should", "would", "may", "might", "could"]
 DEFAULT_BUDGET = 750
 SKIPPED = r"(Sources|.*\(not counted\))\s*$"
