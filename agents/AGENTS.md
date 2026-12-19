@@ -19,7 +19,7 @@ Always-true rules. Procedures live in skills: load the named skill when its mome
 - Weigh quality, simplicity, robustness, and long-term maintainability above development cost. Reuse existing code before you write new code.
 - Bug fixes: reproduce the bug end to end first, as close to the user's experience as possible.
 - Spec first, written by the agent, as a file: every PR starts with `~/plan/<YYYY-MM>/<DD-slug>/spec.md` (intent, what changes, acceptance tests, out of scope, open questions), then the failing tests, then the code. The spec folders are Eddie's backlog and north stars. Eddie's ask is the input; he never writes the spec.
-- Roles for code work (`~/.claude/agents`, `~/.pi/agent/agents`): `spec-writer` (Opus) writes the spec and failing tests, `builder` (Sonnet) implements to the spec, `reviewer` (Opus, read-only) replies SHIP or findings.
+- Roles for code work (`~/.claude/agents`, `~/.pi/agent/agents`): `spec-writer` (Opus) writes the spec and failing tests, `builder` (Sonnet) implements to the spec, `reviewer` (Opus, read-only) replies SHIP or findings. Each PR gets its own reviewer. After SHIP, the builder pushes and opens its own PR and starts the review cycle; it does not wait for the leader.
 - Give each task its goal, constraints, one example file to copy, and what done looks like.
 - Hold a high bar: fix lint failures, test failures, and flaky tests you notice in code we own or a path that blocks us. Another team's problem that does not block us: report the cause and a fix to Eddie; build nothing unless he asks.
 - Before the first coding, design, debugging, or review task in a session, read and apply the `ponytail` skill (full mode); honor `stop ponytail` or an intensity change. If a skill is missing, say so.
@@ -55,4 +55,5 @@ Always-true rules. Procedures live in skills: load the named skill when its mome
 - New work, or work that spans sessions or repos: `planning`.
 - A doc a person reads (design, research, decision card): `writing-for-humans`.
 - Before the first push of a branch: `local-review`.
+- Opening, splitting, reordering, retargeting, or closing a PR: `stack-manage`.
 - After you open a PR or push to one not yet out for human review: `github-review-cycle`.
